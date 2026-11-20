@@ -1,16 +1,15 @@
 import duckdb
 import requests
 import pandas as pd
-import functools
+from datetime import datetime, timedelta
 
 
-def sequential_requests(func):
-    @functools.wraps(func)
-    def wrapper(*args, **kwargs):
-        pass
+
+            
 
 
-def fetch_data_from_api(api_url, timeout=10, granularity=3600, start=None, end=None):
+
+def fetch_data_from_api(api_url, start=None, end=None):
     """
     Fetch data from the specified API URL.
 
@@ -27,16 +26,44 @@ def fetch_data_from_api(api_url, timeout=10, granularity=3600, start=None, end=N
     """
     try:
         params = {
-            "granularity": granularity,
+            "granularity": 3600,
             "start": start,
             "end": end
         }
-        response = requests.get(api_url, params=params, timeout=timeout)
+        response = requests.get(api_url, params=params, timeout=10)
         response.raise_for_status()
         return response.json()
     except requests.exceptions.RequestException as e:
         return {"error": str(e)}  
 
+
+def sequential_requests(api_url, start, end=None):
+    """
+    Fetch data from the API in sequential requests based on the specified date range.
+
+    Args:
+        api_url (str): The URL of the API endpoint.
+        start_date (str): The start date in ISO 8601 format.
+        end_date (str): The end date in ISO 8601 format.
+        granularity (int): The granularity of the data (in seconds). Default is 3600 seconds.
+
+    Returns:
+        list: A list of JSON responses from the API for each request.
+    """
+    all_candles = []
+    start_dt = datetime.fromisoformat(start.replace("Z", "+00:00"))
+    #end_dt = datetime.fromisoformat(end.replace("Z", "+00:00"))
+    #diff_in_hours = (end_dt - start_dt).total_seconds / 3600
+
+    #TODO: queda fer la divisió euclideana de diff_hours entre 300
+    #TODO: acabar d'encadenar bé els chunks
+    current_end = start_dt - timedelta(hours=1)
+    for i in range(5):
+        current_start = current_end + timedelta(hours=1)
+        current_end = current_start + timedelta(hours=300)
+        chunk = fetch_data_from_api(api_url, current_start, current_end)
+        all_candles.extend(chunk)
+    return all_candles
 
 def store_raw_data(data, table_name):
     connection = duckdb.connect(database='warehouse/crypto.duckdb')
@@ -45,7 +72,9 @@ def store_raw_data(data, table_name):
 
 
 url = "https://api.exchange.coinbase.com/products/BTC-USD/candles"
-fetched = fetch_data_from_api(url,start="2026-01-02T00:00:00Z", end="2026-01-07T00:00:00Z")
+fetched = sequential_requests(url,start= "2025-01-11T00:00:00Z")
+
+#print(fetched)
 
 df = pd.DataFrame(
     fetched,
@@ -60,3 +89,5 @@ print(pd.to_datetime(df["time_epoch"], unit="s"))
 #q = duckdb.query(f'SELECT * FROM read_json_auto("{fetched}")')
 
 #print(fetched)
+
+

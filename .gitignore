@@ -1,2 +1,4 @@
 /warehouse/crypto.duckdb
 /pipeline
+__pycache__/
+*.py[cod]

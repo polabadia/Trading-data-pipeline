@@ -1,0 +1,15 @@
+name: trading_pipeline
+version: "1.0.0"
+config-version: 2
+
+profile: trading_pipeline
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+snapshot-paths: ["snapshots"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+models:
+  trading_pipeline:
+    +materialized: view

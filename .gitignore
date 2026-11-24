@@ -2,3 +2,4 @@
 /pipeline
 __pycache__/
 *.py[cod]
+/dbt_project/logs

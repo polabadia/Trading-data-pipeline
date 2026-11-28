@@ -1,7 +1,5 @@
 import duckdb
 
-
-
 def drop_table(schema, table, db_path="warehouse/crypto.duckdb"):
     with duckdb.connect(db_path) as connection:
         connection.execute(f"DROP TABLE IF EXISTS {schema}.{table}")

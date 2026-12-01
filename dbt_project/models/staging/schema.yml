@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: stg_candles
+    description: Cleaned hourly BTC-USD candles with a UTC timestamp.
+    columns:
+      - name: candle_at
+        description: Time the candle opened, converted from Unix epoch seconds.
+        data_tests:
+          - not_null
+          - unique
+      - name: low_price
+        data_tests:
+          - not_null
+      - name: high_price
+        data_tests:
+          - not_null
+      - name: open_price
+        data_tests:
+          - not_null
+      - name: close_price
+        data_tests:
+          - not_null
+      - name: volume
+        data_tests:
+          - not_null

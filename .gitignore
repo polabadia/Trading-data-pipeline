@@ -5,3 +5,4 @@ __pycache__/
 /dbt_project/logs
 .pytest_cache/
 .DS_Store
+/dbt_project/target

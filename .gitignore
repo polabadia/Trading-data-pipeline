@@ -3,3 +3,5 @@
 __pycache__/
 *.py[cod]
 /dbt_project/logs
+.pytest_cache/
+.DS_Store

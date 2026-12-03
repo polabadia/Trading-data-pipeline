@@ -4,6 +4,10 @@ def drop_table(schema, table, db_path="warehouse/crypto.duckdb"):
     with duckdb.connect(db_path) as connection:
         connection.execute(f"DROP TABLE IF EXISTS {schema}.{table}")
 
+def drop_view(schema, view, db_path="warehouse/crypto.duckdb"):
+    with duckdb.connect(db_path) as connection:
+        connection.execute(f'DROP VIEW IF EXISTS "{schema}"."{view}"')
+
 def load_raw_data_to_duckdb(candles, db_path="warehouse/crypto.duckdb"):
     with duckdb.connect(db_path) as connection:
         connection.execute("CREATE SCHEMA IF NOT EXISTS raw")

@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: daily_returns
+    description: "Time series of the daily return of the asset."
+    columns:
+      - name: candle_at
+        tests: [not_null]
+        description: "Timestamp of the candle."
+      - name: daily_return
+        tests: [not_null]
+        description: "Close-to-close return rate."
+

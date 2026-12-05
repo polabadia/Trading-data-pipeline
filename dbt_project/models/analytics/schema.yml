@@ -10,4 +10,14 @@ models:
       - name: daily_return
         tests: [not_null]
         description: "Close-to-close return rate."
+      - name: log_return
+        tests: [not_null]
+
+  - name: moving_averages
+    description: "Time series of moving averages of different sized windows"
+    columns:
+      - name: candle_at
+        tests: [not_null]
+      - name: day_average
+        tests: [not_null]
 

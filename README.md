@@ -22,10 +22,10 @@ The model is materialized as a view by default. Its SQL lives in
 
 Once the data is ready and clean in the form of views, various statistical techniques are applied to extract information and insights about the market behaviour of the selected asset. These include:
 
-**- Returns:** daily return rate, daily logarithmic return
+**- Returns:** daily return rate, daily logarithmic return\
 **- Moving statistics:** Moving 1 day average
 
-All of these and their data quality checks are defined as dbt models in `dbt_project/models/analytics/schema.yml`. Their implementation can be found in the `./analytics/daily_returns.sql` and `./analytics/moving_averages.sql` respectively.
+All of these and their data quality tests are defined as dbt models in `dbt_project/models/analytics/schema.yml`. Their implementation can be found in the `./analytics/daily_returns.sql` and `./analytics/moving_averages.sql` respectively.
 
 **- Yet to be implemented:** Moving 3 day average, Moving 3 day standard deviation, Cumulative return
 

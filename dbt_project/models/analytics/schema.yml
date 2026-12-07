@@ -12,6 +12,10 @@ models:
         description: "Close-to-close return rate."
       - name: log_return
         tests: [not_null]
+        description: "Logarithmic return"
+      - name: cum_return
+        tests: [not_null]
+        description: "Accumulated return since first record"
 
   - name: moving_averages
     description: "Time series of moving averages of different sized windows"
@@ -20,4 +24,5 @@ models:
         tests: [not_null]
       - name: day_average
         tests: [not_null]
+
 

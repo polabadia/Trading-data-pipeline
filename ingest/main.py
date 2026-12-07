@@ -16,8 +16,8 @@ with duckdb.connect('warehouse/crypto.duckdb') as connection:
     #df = pd.DataFrame(result_raw, columns=["time_epoch", "low" , "high", "open","close", "volume"])
 
     result_clean = connection.execute("SELECT * FROM main_analytics.daily_returns").fetchall()
-    df1 = pd.DataFrame(result_clean, columns=["candle_at","daily_return","log_return"])
-    print(df1.head(50))
+    df1 = pd.DataFrame(result_clean, columns=["candle_at","daily_return","log_return","cum_return"])
+    print(df1[350:400])
 
 
 
